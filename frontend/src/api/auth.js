@@ -29,7 +29,7 @@ export const register = async (role, data) => {
       }
     });
     const res = await http.post(`${base}/register`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
+      headers: { "Content-Type": "application/json" },
     });
     return res.data;
   }

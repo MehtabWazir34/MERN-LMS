@@ -21,6 +21,7 @@ export const env = {
   jwtSecret: process.env.JWTKey_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   clientUrl: process.env.CLIENT_URL ?? 'http://localhost:5173',
+  companyURL: process.env.companySiteUrl,
   cloudinary_Name: process.env.cloudinary_Name,
   cloudinary_API_KEY: process.env.cloudinary_API_KEY,
   cloudinary_Secret_KEY: process.env.cloudinary_Secret_KEY,

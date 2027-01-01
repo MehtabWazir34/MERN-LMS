@@ -19,18 +19,26 @@ import contentRouter from './routes/contentRoutes.js';
 export const app = express();
 
 connectDatabase();
+// console.log(env.companyURL);
+// console.log(env.clientUrl);
 
 app.use(helmet());
 
 // The company site's origin is allowed on /lms/public only (read-only, no cookies).
 // Every other route accepts the LMS client alone, with credentials.
 
+const clean = (url) => url?.trim().replace(/\/+$/, '');
+
+const lmsOrigin = clean(env.clientUrl);      // main LMS frontend
+const companyOrigin = clean(env.companyURL); // company site, reads public data
+
+const publicOrigins = [lmsOrigin, companyOrigin].filter(Boolean);
+console.log('Public CORS origins:', publicOrigins);
+
 const corsOptions = (req, callback) => {
   const isPublic = req.path.startsWith('/lms/public');
   callback(null, {
-    origin: isPublic
-      ? [env.clientUrl, env.companySiteUrl].flat().filter(Boolean)
-      : (env.clientUrl),
+    origin: isPublic ? publicOrigins : lmsOrigin,
     credentials: !isPublic,
   });
 };
